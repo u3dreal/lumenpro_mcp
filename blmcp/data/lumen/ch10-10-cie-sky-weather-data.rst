@@ -33,6 +33,8 @@ With EPW data loaded you can aggregate many sky states into one average sky:
 #. Set the start / end date (month, day, hour) and the Time Step in hours (minimum 1 minute).
 #. Click Calculate Accumulated Sky. Lumen Pro walks the EPW data through the range, computes a CIE sky for each step and sums them into one image (Lumen_Accumulated_Sky) that is plugged into the world — your annual average daylight situation as a single environment.
 
+The calculation runs in the background: Blender stays fully responsive while a progress bar in the viewport shows the percentage and step count. Press ESC to cancel at any point. The Chunk Size (steps processed per frame, adjustable in the F6 redo popup before starting) trades calculation speed against UI responsiveness — larger chunks finish faster but make Blender less responsive.
+
 Import CIE Sky (CSV)
 --------------------
 
