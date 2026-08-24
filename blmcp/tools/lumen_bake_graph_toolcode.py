@@ -150,6 +150,13 @@ def map_kelvin_to_enum(kelvin: int) -> str:
 
 class Params(NamedTuple):
     object_name: str | None = None
+    cell_size: float | None = None
+    graph_mode: str | None = None
+    bake_samples: int | None = None
+    use_denoising: bool | None = None
+    use_pass_direct: bool | None = None
+    use_pass_indirect: bool | None = None
+    diffuse_bounces: int | None = None
 
 
 class Result(NamedTuple):
@@ -163,12 +170,33 @@ def main(params: Params) -> Result:
     import bpy  # pylint: disable=import-error,no-name-in-module
 
     lumen_validate()
+    prefs = bpy.context.preferences.addons[lumen_validate()].preferences
+    scene = bpy.context.scene
 
     obj = bpy.data.objects.get(params.object_name) if params.object_name else bpy.context.active_object
     if obj is None:
         return Result(status="error", message="No graph object: provide object_name or select a graph")
     if "lumen_type" not in obj or obj["lumen_type"] != "GRAPH":
         return Result(status="error", message="Object {!r} is not a Lumen_Graph".format(obj.name))
+
+    if params.cell_size is not None and params.cell_size > 0:
+        scene.cell_size = params.cell_size
+    if params.graph_mode is not None:
+        valid_modes = {"TEXTURE", "MATHPLOTLIB", "BARS", "VALUES"}
+        if params.graph_mode not in valid_modes:
+            return Result(status="error", message="Invalid graph_mode {!r}; expected one of {:s}".format(
+                params.graph_mode, ", ".join(sorted(valid_modes))))
+        scene.graph_mode = params.graph_mode
+    if params.bake_samples is not None and params.bake_samples > 0:
+        prefs.bake_samples = params.bake_samples
+    if params.use_denoising is not None:
+        scene.cycles.use_denoising = params.use_denoising
+    if params.use_pass_direct is not None:
+        scene.render.bake.use_pass_direct = params.use_pass_direct
+    if params.use_pass_indirect is not None:
+        scene.render.bake.use_pass_indirect = params.use_pass_indirect
+    if params.diffuse_bounces is not None:
+        scene.cycles.diffuse_bounces = params.diffuse_bounces
 
     bpy.ops.object.select_all(action="DESELECT")
     obj.select_set(True)

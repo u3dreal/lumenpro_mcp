@@ -460,6 +460,9 @@ def main(params: Params) -> Result:
         import os  # pylint: disable=import-error,no-name-in-module
         if not os.path.isfile(filepath):
             return Result(status="error", message="Profile file not found: %s" % filepath)
+        # Keep the library grid selection in sync with the applied profile.
+        if params.profile:
+            _select_profile(wm, params.profile)
         try:
             if action == "add":
                 affected = [_add_from_file(filepath, params.color_temp, params.use_area, params.location)]
