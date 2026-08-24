@@ -60,5 +60,3 @@ Support
 -------
 
 For further help, questions or to report a problem, visit lumenpro.eu or join the community on Discord. GLDF / L3D is experimental — samples from real manufacturers are always welcome to improve the importer. The format itself and its schema are open source on GitHub (globallightingdata/gldf, L3D in globallightingdata/l3d) — example luminaires can be found in the examples repository.
-
-Lumen Pro 2 · User Manual · lumenpro.eu
