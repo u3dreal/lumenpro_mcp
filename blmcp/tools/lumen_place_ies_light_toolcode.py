@@ -296,8 +296,10 @@ def main(params: Params) -> Result:
 
     lumen_validate()
 
+    # Lumen Pro requires Cycles for IES imports (the cage gizmo needs it).
+    # Switch the engine automatically so the light is created correctly.
     if bpy.context.scene.render.engine != "CYCLES":
-        return Result(status="error", message="Lumen Pro requires Cycles as the render engine")
+        bpy.context.scene.render.engine = "CYCLES"
 
     wm = bpy.context.window_manager
     library: dict[str, object] = {}

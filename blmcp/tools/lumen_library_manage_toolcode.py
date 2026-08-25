@@ -452,6 +452,11 @@ def main(params: Params) -> Result:
     # --- Resolve library dir / profile for add|apply|convert ---------------
     affected: list[str] | None = None
     if action in ("add", "apply", "convert"):
+        # Lumen Pro requires Cycles: the IES cage gizmo is only built when the
+        # engine is Cycles (read_ies refuses otherwise). Switch the engine
+        # automatically so the light is created correctly.
+        if bpy.context.scene.render.engine != "CYCLES":
+            bpy.context.scene.render.engine = "CYCLES"
         if not wm.previews_dir:
             return Result(status="error", message="No library folder set")
         filepath = _resolve_profile_filepath(wm, params.profile)
