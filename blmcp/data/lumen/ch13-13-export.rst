@@ -8,13 +8,23 @@ Lumen Pro provides three ways to get your analysis out of Blender: a formatted i
 Report header
 -------------
 
-Before exporting, fill in the User, Client, Project and Installation fields at the top of the Export box — they are printed in the header line of the report together with the current date.
+Before exporting, fill in the User, Client, Project and Installation fields at the top of the Export box. They appear in the report’s left sidebar (Client, Project, Installation, Date, Metric, User) — the date is filled in automatically and the Metric is always Illuminance (lux).
+
+Lights for Export
+-----------------
+
+The Export box holds a Lights for Export list. Use the + button to add the selected light objects to the report, the − button to remove the selected row, and the × button to clear the whole list. Lights added here appear two ways in the report:
+
+* as diamond markers on the graph — one per light, coloured per IES profile and numbered (1, 2, 3 …) in the order of the list;
+* as a light profile line at the bottom of the page — a colour swatch plus the profile name, light count, and the representative light’s lumens (lm), candela (cd) and wattage (W).
+
+If the list is empty, the report is exported without any light markers or the bottom light section.
 
 Export Lumen Graph (A4 report)
 ------------------------------
 
 #. Select the analysis plane that holds the illuminance data.
-#. Click Export Lumen Graph. A file browser opens — pick the Format (PNG or PDF) and the destination file. Lumen Pro saves an A4 portrait report (matplotlib): header (User / Client / Project / Installation / Date), the results block (min / max / mean in lx, plus the min/mean and min/max uniformity ratios), the logo, and the colour plot of the plane — either the baked ISO-line image or freshly drawn contours following your ISO style, with a “Illuminance [lx]” colorbar and metered axes (aspect equal). The report resolution follows the Mathplot Multiplier.
+#. Click Export Lumen Graph. A file browser opens — pick the Format (PNG or PDF) and the destination file. Lumen Pro saves an A4 landscape report (matplotlib): the logo and report title in the header, the project sidebar (Client / Project / Installation / Date / Metric / User), the results block (Avg / Min / Max in lx, the Min/Avg and Min/Max uniformity ratios, and the % of the plane above 100 / 300 / 500 / 750 lx), and the colour plot of the plane — either the baked ISO-line image or freshly drawn contours following your ISO style, with a colorbar (no label — the Metric in the sidebar covers this) and metered axes (aspect equal). The report resolution follows the Mathplot Multiplier.
 
 Iso Lines from Render
 ---------------------
