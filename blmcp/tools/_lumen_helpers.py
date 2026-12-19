@@ -34,6 +34,19 @@ def lumen_validate() -> str:
     return key
 
 
+def lumen_module(name: str) -> Any:
+    """Import a Lumen Pro submodule using the resolved addon key."""
+    import importlib  # pylint: disable=import-error,no-name-in-module
+    key = lumen_validate()
+    return importlib.import_module(key + "." + name)
+
+
+def lumen_attr(name: str, attr: str) -> Any:
+    """Return an attribute of a Lumen Pro submodule."""
+    mod = lumen_module(name)
+    return getattr(mod, attr)
+
+
 def read_graph_pixels(obj: _Object, prefs: Any) -> tuple[float, float, float, float, float, float, float, float, float, float]:
     """Read baked image pixels from a Lumen_Graph and return lux stats.
 

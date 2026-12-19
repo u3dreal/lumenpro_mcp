@@ -225,7 +225,8 @@ def _sync_ies_name(light) -> None:
     import bpy  # pylint: disable=import-error,no-name-in-module
 
     try:
-        from bl_ext.user_default.lumen_pro.gizmo import read_ies  # pylint: disable=import-error
+        import importlib  # pylint: disable=import-error,no-name-in-module
+        read_ies = importlib.import_module(lumen_validate() + ".gizmo").read_ies
         read_ies(light)
         light.data.lumenpro.update = False
     except Exception:
@@ -236,7 +237,8 @@ def _add_from_file(filepath: str, color_temp: int, use_area: bool,
                    location: list[float] | None) -> str:
     import os  # pylint: disable=import-error,no-name-in-module
     import bpy  # pylint: disable=import-error,no-name-in-module
-    from bl_ext.user_default.lumen_pro.importer import add_ies_nodes  # pylint: disable=import-error
+    import importlib  # pylint: disable=import-error,no-name-in-module
+    add_ies_nodes = importlib.import_module(lumen_validate() + ".importer").add_ies_nodes
 
     cursor = bpy.context.scene.cursor
     original_cursor = tuple(cursor.location)
@@ -261,7 +263,8 @@ def _convert_targets(filepath: str, color_temp: int, use_area: bool,
                      targets: list[str]) -> list[str]:
     import os  # pylint: disable=import-error,no-name-in-module
     import bpy  # pylint: disable=import-error,no-name-in-module
-    from bl_ext.user_default.lumen_pro.importer import add_ies_nodes  # pylint: disable=import-error
+    import importlib  # pylint: disable=import-error,no-name-in-module
+    add_ies_nodes = importlib.import_module(lumen_validate() + ".importer").add_ies_nodes
 
     resolved = [t for t in targets if t in bpy.data.objects]
     if not resolved:
@@ -290,7 +293,8 @@ def _apply_targets(filepath: str, color_temp: int, use_area: bool,
     reusing the existing node setup (lightweight swap, like the N-panel Apply)."""
     import os  # pylint: disable=import-error,no-name-in-module
     import bpy  # pylint: disable=import-error,no-name-in-module
-    from bl_ext.user_default.lumen_pro.converter import ldt_to_ies  # pylint: disable=import-error
+    import importlib  # pylint: disable=import-error,no-name-in-module
+    ldt_to_ies = importlib.import_module(lumen_validate() + ".converter").ldt_to_ies
 
     resolved = [t for t in targets if t in bpy.data.objects]
     if not resolved:
@@ -346,12 +350,15 @@ def _apply_targets(filepath: str, color_temp: int, use_area: bool,
 
 
 def _invalidate_library_cache(wm) -> None:
-    from bl_ext.user_default.lumen_pro import library as lib  # pylint: disable=import-error
-    pcoll = lib.preview_collections.get("lumen")
-    if pcoll is not None:
-        pcoll.previews_dir = ""
-        pcoll.subdir = ""
-        pcoll.previews = ()
+    import importlib
+    key = get_lumen_addon_key()
+    lib = importlib.import_module(key + ".library") if key else None
+    if lib is not None:
+        pcoll = lib.preview_collections.get("lumen")
+        if pcoll is not None:
+            pcoll.previews_dir = ""
+            pcoll.subdir = ""
+            pcoll.previews = ()
     wm["subdirs"] = "0"
 
 
@@ -389,7 +396,8 @@ def _select_profile(wm, profile: str) -> bool:
 
 def _list_profiles(wm) -> tuple[list[str], list[dict[str, object]]]:
     import os  # pylint: disable=import-error,no-name-in-module
-    from bl_ext.user_default.lumen_pro import library as lib  # pylint: disable=import-error
+    import importlib  # pylint: disable=import-error,no-name-in-module
+    lib = importlib.import_module(lumen_validate() + ".library")
 
     lib_dir = wm.previews_dir
     if not lib_dir:

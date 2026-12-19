@@ -202,7 +202,8 @@ def _set_library_dir(wm, library_dir: str) -> None:
     prefs = bpy.context.preferences.addons[get_lumen_addon_key()].preferences
     prefs.library_dir = real
     # Force the preview cache to rescan on next enum call.
-    from bl_ext.user_default.lumen_pro import library as lib  # pylint: disable=import-error
+    import importlib  # pylint: disable=import-error,no-name-in-module
+    lib = importlib.import_module(lumen_validate() + ".library")
     pcoll = lib.preview_collections.get("lumen")
     if pcoll is not None:
         pcoll.previews_dir = ""
@@ -247,7 +248,8 @@ def _sync_ies_name(light) -> None:
     import bpy  # pylint: disable=import-error,no-name-in-module
 
     try:
-        from bl_ext.user_default.lumen_pro.gizmo import read_ies  # pylint: disable=import-error
+        import importlib  # pylint: disable=import-error,no-name-in-module
+        read_ies = importlib.import_module(lumen_validate() + ".gizmo").read_ies
         read_ies(light)
         light.data.lumenpro.update = False
     except Exception:
@@ -258,7 +260,8 @@ def _apply_to_targets(params: Params, filepath: str) -> list[str]:
     """Reprofile target lumen lights in place (keep location/rotation)."""
     import bpy  # pylint: disable=import-error,no-name-in-module
     import os  # pylint: disable=import-error,no-name-in-module
-    from bl_ext.user_default.lumen_pro.importer import add_ies_nodes  # pylint: disable=import-error
+    import importlib  # pylint: disable=import-error,no-name-in-module
+    add_ies_nodes = importlib.import_module(lumen_validate() + ".importer").add_ies_nodes
 
     targets = params.target_objects or [bpy.context.active_object.name if bpy.context.active_object else None]
     targets = [t for t in targets if t and t in bpy.data.objects]
@@ -321,7 +324,8 @@ def main(params: Params) -> Result:
         library["files"] = _library_files(scan_dir)
         library["file_count"] = len(library["files"])
 
-        from bl_ext.user_default.lumen_pro import library as lib  # pylint: disable=import-error
+        import importlib  # pylint: disable=import-error,no-name-in-module
+        lib = importlib.import_module(lumen_validate() + ".library")
         try:
             subdirs = lib.enum_subdirs_from_directory(wm, bpy.context)
             library["subdirs"] = [i[0] for i in subdirs]
