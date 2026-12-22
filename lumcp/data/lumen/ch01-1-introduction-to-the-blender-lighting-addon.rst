@@ -17,7 +17,7 @@ What Lumen Pro can do
 * Photometric lights: Import IES and LDT light profiles, or convert existing Blender lights, and get a real Cycles light that emits exactly according to its candela distribution.
 * GLDF / L3D: Import the lighting-industry GLDF product format with geometry, joints, emitters and photometry.
 * IES library: Browse a folder of IES/LDT files with thumbnail previews and apply or convert profiles in one click.
-* Analysis planes (Lumen Graph): Bake illuminance to any flat mesh, get DIN EN 17037-style statistics and visualize results as textures, bars, values or matplotlib ISO lines.
+* Analysis planes (Lumen Graph): Bake illuminance to any flat mesh, get DIN EN 17037-style statistics and visualize results as textures, bars, values, matplotlib ISO lines or a Geometry Nodes grid.
 * Realtime tools: Interactive probe, calculation and iso-contour overlay modes with live viewport feedback and uniformity ratios.
 * CIE sky & weather: Physically based CIE standard skies, EPW weather data, accumulated skies and custom sky imports for daylight studies.
 * Glazing: Import angle-dependent window optical data (e.g. from LBNL’s WINDOW program) into realistic window materials.

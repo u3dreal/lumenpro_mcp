@@ -29,6 +29,7 @@ In the N-panel box you can set:
 
 * Fast Shot — each click immediately creates and bakes a single-face grid (no selection mode).
 * Offset — work-plane height above the surface (default 0.001 m to avoid z-fighting).
+* Inset — planar border from the selected face boundary (default 0.0). On a horizontal face it creates a distance from walls; on a vertical face a distance from floor and ceiling. It works in world units, including when the source object is scaled, and the source mesh is never modified.
 * Hover Filter — controls which faces can be hovered / selected:
 * Front-Facing (default) — only faces whose front side faces the camera. Viewing from above this naturally selects only floors, skipping ceilings and walls seen edge-on.
 * Floors — only faces that face upward (world +Z).
@@ -46,6 +47,18 @@ GEONodes--Bars | Builds true 3D bar geometry from the texture via a Geometry Nod
 GEONodes--Values | Builds numeric value geometry showing the lumen values on the plane (Lumen_Values).
 
 After switching the type, run Update Texture Grid (or the L-key Update Lumen Graph) to rebuild the display. Update Matplotlib refreshes only the ISO lines without re-baking.
+
+Convert to Geometry Nodes
+-------------------------
+
+Any existing Lumen graph can be converted to a Geometry Nodes grid. Select the graph and press Convert to Geometry Nodes at the bottom of the N-panel → Lumen Pro → Texture Grids section. The conversion:
+
+* reuses the graph’s Lumen_data_vis material and baked image texture,
+* creates a generated float image with Closest interpolation and a resolution based on the grid size and Cell Size when no image exists yet, then bakes the graph first,
+* appends the Lumen Texture to Grid Geometry Nodes group from the Lumen Pro asset library when it is not already in the scene,
+* adds a Lumen Texture to Grid modifier and sets its Image and Material inputs, reusing the illuminace material or appending it when missing.
+
+The old GEONodes--Bars and GEONodes--Values display types remain available and unchanged. Re-running the conversion reuses the existing modifier and node group.
 
 Statistics & DIN EN 17037
 -------------------------
