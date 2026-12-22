@@ -1,0 +1,19 @@
+schema_version = "1.0.0"
+
+id = "lumcp"
+version = "0.1.0"
+name = "Lumen Pro MCP"
+tagline = "MCP bridge for Blender, based on Blender MCP"
+maintainer = "Gregor Quade (u3dreal)"
+type = "add-on"
+website = "https://lumenpro.eu/"
+blender_version_min = "5.1.0"
+
+license = [
+  "SPDX:GPL-3.0-or-later",
+]
+
+tags = ["Development"]
+
+[permissions]
+network = "Runs a local TCP socket server for MCP client communication"

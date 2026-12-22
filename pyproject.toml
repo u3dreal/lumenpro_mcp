@@ -5,7 +5,7 @@ build-backend = "setuptools.build_meta"
 [project]
 name = "lumenpro-mcp"
 version = "0.1.0"
-description = "MCP server for Blender with Lumen Pro knowledge (search, manual resources)"
+description = "MCP server for Blender with Lumen Pro knowledge, based on Blender MCP by Blender Authors"
 requires-python = ">=3.10"
 dependencies = [
     "docutils",
@@ -14,13 +14,13 @@ dependencies = [
 ]
 
 [project.scripts]
-lumenpro-mcp = "blmcp:main"
+lumenpro-mcp = "lumcp:main"
 
 [tool.setuptools.packages.find]
 where = ["."]
 
 [tool.setuptools.package-data]
-"blmcp" = [
+"lumcp" = [
     # MCP prompt definitions.
     "data/prompts.yml",
     # Blender Python API reference.
@@ -36,7 +36,7 @@ mypy_path = "stubs"
 
 [[tool.mypy.overrides]]
 module = [
-    "blmcp", "blmcp.*",
+    "lumcp", "lumcp.*",
     "blender_mcp_addon", "blender_mcp_addon.*",
 ]
 strict = true
@@ -49,7 +49,7 @@ module = [
 ignore_missing_imports = true
 
 [tool.ruff]
-extend-exclude = ["blmcp/data"]
+extend-exclude = ["lumcp/data"]
 
 [tool.ruff.lint]
 ignore = [

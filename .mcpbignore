@@ -1,0 +1,13 @@
+/*.rst
+__pycache__
+*.egg-info
+requirements_dev.txt
+.venv
+.git
+.DS_Store
+tests
+chat_client
+_misc
+Makefile
+.test_venv
+dist

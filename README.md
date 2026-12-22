@@ -1,40 +1,86 @@
-# LumenPro MCP
+# Lumen Pro MCP
 
-An MCP (Model Context Protocol) server for **Blender + Lumen Pro**.
+An MCP (Model Context Protocol) server, Blender add-on, and optional chat client for
+**Blender + Lumen Pro**, all maintained in one repository.
 
-This is a standalone fork/extension of the Blender MCP server
-(blender.org/lab/mcp-server). It exposes **all** the stock Blender MCP tools
-(execute code, object summaries, screenshots, render, docs search) **plus**
-Lumen Pro knowledge:
+This project is derived from and extends the Blender MCP server by Blender
+Authors (https://projects.blender.org/lab/blender_mcp,
+https://www.blender.org/lab/mcp-server/), licensed under GPL-3.0-or-later.
+It exposes all stock Blender MCP tools
+(execute code, object summaries, screenshots, render, Blender docs search) plus Lumen
+Pro knowledge and tools:
 
-- `search_lumen_docs` — full-text search over the bundled Lumen Pro manual.
-- `lumen://manual` / `lumen://manual/chapter-N` / `lumen://glossary` —
-  read the manual as MCP resources.
-- The server still needs the stock **Blender MCP add-on** running inside
-  Blender to talk to the scene (the TCP socket bridge on `localhost:9876`).
-
-```
-AI client ⇐ MCP/stdio ⇒  lumenpro-mcp  ⇐ TCP socket ⇒  Blender + MCP addon
-```
-
-## Prerequisites
-
-1. Blender 5.1+ with the **Blender Lab MCP add-on** installed and enabled
-   (https://lab.blender.org/ → find "MCP", install, enable, server auto-starts).
-2. `uv` (one-time) — https://docs.astral.sh/uv/
-
-## Install / run
-
-The package is designed to be run straight from this folder with `uv`:
+- `search_lumen_docs` searches the bundled Lumen Pro manual.
+- `lumen://manual`, `lumen://manual/chapter-N`, and `lumen://glossary` expose the
+  Lumen Pro manual as MCP resources.
+- The Lumen Pro tools drive Lumen graphs, photometric lights, IES files, CIE sky,
+  glazing, reports, and related features inside Blender.
+- The repository includes the matching Blender add-on, so no separate Blender Lab
+  extension repository is required.
 
 ```
+MCP client  <-- MCP/stdio -->  lumenpro-mcp  <-- TCP/localhost:9876 -->  Blender add-on
+```
+
+## Requirements
+
+- Blender 5.1 or newer.
+- Lumen Pro installed and enabled in Blender for the Lumen tools.
+- Python 3.10 or newer for the MCP server.
+- `uv` (recommended) or a Python virtual environment.
+
+## Install the Blender add-on
+
+The add-on source is in `addon/blender_mcp_addon/`. Build the extension from the
+repository root and install the resulting zip:
+
+```sh
+blender --command extension build \
+    --source-dir ./addon/blender_mcp_addon \
+    --output-dir ./dist
+blender --command extension install-file ./dist/lumcp-0.1.0.zip --repo=user_default
+```
+
+You can also run `make build_addon BLENDER_BIN=/path/to/blender`, or install the
+built zip from Blender's Preferences > Add-ons menu.
+
+After installation, enable **Lumen Pro MCP** in Blender's Preferences > Add-ons.
+The add-on preferences contain the MCP Bridge Server controls, host, port, and
+auto-start option. The default bridge listens on `localhost:9876`.
+
+## Run the MCP server
+
+Run directly from the repository with `uv`:
+
+```sh
 uv --directory /path/to/lumenpro_mcp run lumenpro-mcp
 ```
 
-First run creates a virtualenv and installs the dependencies
-(`mcp[cli]`, `docutils`, `pyyaml`).
+Or install it into a virtual environment:
 
-## opencode config
+```sh
+python -m venv .venv
+source .venv/bin/activate
+pip install -e .
+lumenpro-mcp
+```
+
+Use `lumenpro-mcp --help` for HTTP transport and other CLI options. The server and
+its bundled documentation data are also described by the MCPB metadata in
+`manifest.json`.
+
+Run from the built release zip with `uvx`:
+
+```sh
+uvx --from ./dist/lumenpro_mcp-0.1.0.zip lumenpro-mcp
+```
+
+`./scripts/build.sh` creates this zip, the Blender add-on zip, and the readable
+MCPB bundle in `dist/`.
+
+## Client configuration
+
+Example MCP client configuration:
 
 ```json
 "mcp": {
@@ -46,33 +92,72 @@ First run creates a virtualenv and installs the dependencies
 }
 ```
 
-## Layout
+For local LLM setup with `llama.cpp`, see `readme_local_llm.rst`. The complete list
+of MCP tools is in `readme_tools.rst`.
+
+## Repository layout
 
 ```
 lumenpro_mcp/
-├── pyproject.toml            # entry point: lumenpro-mcp
-├── blmcp/                    # stock Blender MCP server code (GPL-3.0, Blender Foundation)
-│   ├── tools/                # tools; one module per tool, auto-discovered
-│   │   ├── search_lumen_docs.py   # NEW: Lumen manual search
-│   │   ├── lumen_docs.py          # NEW: lumen://manual + lumen://glossary resources
-│   │   └── ...                    # stock tools (unchanged)
-│   ├── tools_helpers/        # shared helpers (search, connection, RST parse)
+├── lumcp/                    # MCP server package (entry point: lumenpro-mcp)
+│   ├── tools/                # MCP tools, auto-discovered at startup
+│   ├── tools_helpers/        # Shared search, RST, and connection helpers
 │   └── data/
+│       ├── prompts.yml       # Server instructions
 │       ├── api/              # Blender Python API reference (RST)
 │       ├── manual/           # Blender user manual (RST)
-│       └── lumen/            # NEW: Lumen Pro manual (RST) + glossary
+│       └── lumen/            # Lumen Pro manual chapters and glossary (RST)
+├── addon/
+│   └── blender_mcp_addon/    # Blender 5.1 extension source
+├── chat_client/              # Optional local chat client
+├── tests/                    # Unit and Blender integration tests
+├── scripts/                  # Build scripts
+├── _misc/                    # Maintenance and documentation scripts
+├── Makefile                  # Test, build, check, and documentation targets
+├── manifest.json             # MCPB bundle metadata
+├── readme_tools.rst          # Generated tool listing
+├── readme_local_llm.rst      # Local LLM guide
+├── pyproject.toml            # Python package metadata
+└── LICENSE                   # GPL-3.0-or-later
 ```
+
+## Development
+
+The repository contains dev checks and tests:
+
+```sh
+make test_unit          # Unit tests, no Blender required
+./scripts/build.sh      # Build add-on, Python package, and MCPB bundle
+make build_addon        # Build the Blender extension into dist/
+make check_all          # Ruff, mypy, vulture, license, ASCII, namespace checks
+make readme_update      # Regenerate readme_tools.rst from tool docstrings
+```
+
+The Blender integration test requires `BLENDER_BIN` or `blender` in `PATH`. Tool
+listings and status snapshots are checked by `tests/test_tool_listing.py` and the
+Blender integration tests.
 
 ## Regenerating the Lumen manual RST
 
-The `data/lumen/` RST files are generated from the wiki
+The `lumcp/data/lumen/` RST files are generated from the wiki
 (`Lumen2/docs/manual/00-wiki.html`) by
-`Lumen2/scripts/export_lumenpro_mcp_docs.py`. The wiki stays the single
-source of truth; the RST is a build artifact.
+`Lumen2/scripts/export_lumenpro_mcp_docs.py`. The wiki remains the source of truth;
+the RST files are build artifacts.
 
-## Credits
+## Credits and license
 
-The server and bridge code is derived from
-[Blender MCP](https://www.blender.org/lab/mcp-server/) —
-GPL-3.0-or-later, © Blender Foundation. Lumen Pro additions © 2026 Gregor
-Quade (u3dreal), lumenpro.eu.
+This repository is a modified derivative of
+[Blender MCP](https://projects.blender.org/lab/blender_mcp)
+(https://www.blender.org/lab/mcp-server/) by Blender Authors, licensed under
+GPL-3.0-or-later. The server, add-on, tests, and tooling were ported from that
+project. Lumen Pro modifications include the `lumcp` package rename, bundled
+Lumen Pro documentation and tools, build scripts, packaging changes, and Lumen
+Pro branding. Lumen Pro additions are copyright 2026 Gregor Quade (u3dreal),
+https://lumenpro.eu/.
+
+Upstream source is available at
+https://projects.blender.org/lab/blender_mcp and Blender MCP is licensed under
+GPL-3.0-or-later. Applicable copyright and license notices are retained in the
+source files and bundled `LICENSE` files.
+
+This repository is licensed under GPL-3.0-or-later. See `LICENSE`.
