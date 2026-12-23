@@ -26,37 +26,50 @@ MCP client  <-- MCP/stdio -->  lumenpro-mcp  <-- TCP/localhost:9876 -->  Blender
 
 - Blender 5.1 or newer.
 - Lumen Pro installed and enabled in Blender for the Lumen tools.
+- Lumen Pro 2.2.10 or newer for the Instance Light on Mesh tool.
 - Python 3.10 or newer for the MCP server.
 - `uv` (recommended) or a Python virtual environment.
 
 ## Install the Blender add-on
 
-The add-on source is in `addon/blender_mcp_addon/`. Build the extension from the
-repository root and install the resulting zip:
+Download `lumcp-addon-0.1.0.zip` from the
+[GitHub release](https://github.com/u3dreal/lumenpro_mcp/releases/tag/v0.1.0).
+
+Install it from a terminal:
 
 ```sh
-blender --command extension build \
-    --source-dir ./addon/blender_mcp_addon \
-    --output-dir ./dist
-blender --command extension install-file ./dist/lumcp-0.1.0.zip --repo=user_default
+blender --command extension install-file /path/to/lumcp-addon-0.1.0.zip --repo=user_default
 ```
 
-You can also run `make build_addon BLENDER_BIN=/path/to/blender`, or install the
-built zip from Blender's Preferences > Add-ons menu.
+Or install the zip in Blender: **Preferences > Add-ons > Install from Disk**, select
+`lumcp-addon-0.1.0.zip`, then enable **Lumen Pro MCP**.
 
 After installation, enable **Lumen Pro MCP** in Blender's Preferences > Add-ons.
 The add-on preferences contain the MCP Bridge Server controls, host, port, and
 auto-start option. The default bridge listens on `localhost:9876`.
 
+For development builds, run `make build_addon`; the extension zip is written to `dist/`.
+
 ## Run the MCP server
 
-Run directly from the repository with `uv`:
+Download `lumenpro_mcp-0.1.0.zip` or `lumenpro-mcp-0.1.0.mcpb` from the
+[GitHub release](https://github.com/u3dreal/lumenpro_mcp/releases/tag/v0.1.0).
+
+Run the release zip with `uvx`:
+
+```sh
+uvx --from /path/to/lumenpro_mcp-0.1.0.zip lumenpro-mcp
+```
+
+Or open `lumenpro-mcp-0.1.0.mcpb` with an MCPB-compatible client.
+
+For development, run directly from the repository with `uv`:
 
 ```sh
 uv --directory /path/to/lumenpro_mcp run lumenpro-mcp
 ```
 
-Or install it into a virtual environment:
+You can also install it into a virtual environment:
 
 ```sh
 python -m venv .venv
@@ -69,27 +82,25 @@ Use `lumenpro-mcp --help` for HTTP transport and other CLI options. The server a
 its bundled documentation data are also described by the MCPB metadata in
 `manifest.json`.
 
-Run from the built release zip with `uvx`:
-
-```sh
-uvx --from ./dist/lumenpro_mcp-0.1.0.zip lumenpro-mcp
-```
-
-`./scripts/build.sh` creates this zip, the Blender add-on zip, and the readable
-MCPB bundle in `dist/`.
-
 ## Client configuration
 
-Example MCP client configuration:
+Example MCP client configuration for the release server zip:
 
 ```json
 "mcp": {
   "lumenpro": {
     "type": "local",
-    "command": ["uv", "--directory", "/path/to/lumenpro_mcp", "run", "lumenpro-mcp"],
+    "command": ["uvx", "--from", "/path/to/lumenpro_mcp-0.1.0.zip", "lumenpro-mcp"],
     "enabled": true
   }
 }
+```
+
+Replace `/path/to/lumenpro_mcp-0.1.0.zip` with the absolute path to the downloaded
+release zip. If you run from a repository checkout, use:
+
+```json
+"command": ["uv", "--directory", "/path/to/lumenpro_mcp", "run", "lumenpro-mcp"]
 ```
 
 For local LLM setup with `llama.cpp`, see `readme_local_llm.rst`. The complete list
@@ -111,7 +122,6 @@ lumenpro_mcp/
 │   └── blender_mcp_addon/    # Blender 5.1 extension source
 ├── chat_client/              # Optional local chat client
 ├── tests/                    # Unit and Blender integration tests
-├── scripts/                  # Build scripts
 ├── _misc/                    # Maintenance and documentation scripts
 ├── Makefile                  # Test, build, check, and documentation targets
 ├── manifest.json             # MCPB bundle metadata
@@ -127,7 +137,6 @@ The repository contains dev checks and tests:
 
 ```sh
 make test_unit          # Unit tests, no Blender required
-./scripts/build.sh      # Build add-on, Python package, and MCPB bundle
 make build_addon        # Build the Blender extension into dist/
 make check_all          # Ruff, mypy, vulture, license, ASCII, namespace checks
 make readme_update      # Regenerate readme_tools.rst from tool docstrings
@@ -143,6 +152,12 @@ The `lumcp/data/lumen/` RST files are generated from the wiki
 (`Lumen2/docs/manual/00-wiki.html`) by
 `Lumen2/scripts/export_lumenpro_mcp_docs.py`. The wiki remains the source of truth;
 the RST files are build artifacts.
+
+## Support
+
+If you run into problems or need help, visit the Lumen Pro Discord community:
+
+https://discord.gg/7MnESUq8XV
 
 ## Credits and license
 
