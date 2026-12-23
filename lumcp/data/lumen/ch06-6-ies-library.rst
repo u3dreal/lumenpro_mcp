@@ -33,6 +33,17 @@ The Use Area Light toggle (below the grid) maps the profile onto an area / lumin
 
 A note on physics: photometric data is captured in spherical format, so mapping it onto a flat area light is an approximation rather than physically exact. The results are nonetheless very close, because Lumen Pro maps the total luminous flux (energy) over the whole emitting area — which makes rendering noticeably more realistic (soft shadows, luminous size of the fixture). The trade-off: for rendered light this behaviour is limited to 90° vertical profiles (Type 90). For vertical Type 180 files an area light is not suitable — Lumen Pro then shows a warning popup (“Area Lights are not suitable for vertical TYPE180 ! May alter Illumination !”) — use a point light for those. Also note that the luminous panel itself only appears in the final render / camera view when its camera visibility is enabled — if the light does not show up on camera, enable its camera visibility in the light’s ray visibility settings.
 
+Instance Light on Mesh
+----------------------
+
+The Library panel can turn a mesh into a vertex instancer for a photometric light. The mesh is converted to a wire mesh and the light is parented to it, so one light is placed on every vertex.
+
+#. Select one mesh first, then select a light. The light must be the active object, as with normal Blender parenting.
+#. In the Library panel click Instance Selected Light on Mesh.
+#. Or select only the mesh and click Instance Library Light on Mesh to create a new light from the selected Library profile first. This path requires Cycles and a selected Library thumbnail.
+
+The operator applies the mesh rotation and scale, keeps the mesh location and pivot, removes all faces while keeping vertices and edges, sets the mesh to Vertices instancing, and moves the light to the mesh origin. The light keeps its world rotation and scale, so its size is not distorted by the mesh transform. The operation is undoable. Lumen Graph meshes cannot be used; the button is disabled when a Lumen Graph is selected, and it is hidden when no mesh is selected.
+
 The L key “Lumen Pro” pie menu
 ------------------------------
 
