@@ -131,21 +131,6 @@ lumenpro_mcp/
 └── LICENSE                   # GPL-3.0-or-later
 ```
 
-## Development
-
-The repository contains dev checks and tests:
-
-```sh
-make test_unit          # Unit tests, no Blender required
-make build_addon        # Build the Blender extension into dist/
-make check_all          # Ruff, mypy, vulture, license, ASCII, namespace checks
-make readme_update      # Regenerate readme_tools.rst from tool docstrings
-```
-
-The Blender integration test requires `BLENDER_BIN` or `blender` in `PATH`. Tool
-listings and status snapshots are checked by `tests/test_tool_listing.py` and the
-Blender integration tests.
-
 ## Regenerating the Lumen manual RST
 
 The `lumcp/data/lumen/` RST files are generated from the wiki
