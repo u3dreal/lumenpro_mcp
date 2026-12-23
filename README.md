@@ -144,8 +144,8 @@ This repository is a modified derivative of
 (https://www.blender.org/lab/mcp-server/) by Blender Authors, licensed under
 GPL-3.0-or-later. The server, add-on, tests, and tooling were ported from that
 project. Lumen Pro modifications include the `lumcp` package rename, bundled
-Lumen Pro documentation and tools, build scripts, packaging changes, and Lumen
-Pro branding. Lumen Pro additions are copyright 2026 Gregor Quade (u3dreal),
+Lumen Pro documentation and tools, and Lumen Pro branding. Lumen Pro additions
+are copyright 2026 Gregor Quade (u3dreal),
 https://lumenpro.eu/.
 
 Upstream source is available at
