@@ -131,13 +131,6 @@ lumenpro_mcp/
 └── LICENSE                   # GPL-3.0-or-later
 ```
 
-## Regenerating the Lumen manual RST
-
-The `lumcp/data/lumen/` RST files are generated from the wiki
-(`Lumen2/docs/manual/00-wiki.html`) by
-`Lumen2/scripts/export_lumenpro_mcp_docs.py`. The wiki remains the source of truth;
-the RST files are build artifacts.
-
 ## Support
 
 If you run into problems or need help, visit the Lumen Pro Discord community:
