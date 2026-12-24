@@ -1539,6 +1539,157 @@ EXPECTED_TOOLS = [
         }
     },
     {
+        "name": "lumen_measure_room",
+        "description": "\n"
+"        Read a Lumen Graph's room context, axes and ceiling height for lighting planning.\n"
+"\n"
+"        Returns the full room length, width and area (pre-inset footprint when available),\n"
+"        the graph area, the work-plane world frame, and the ceiling height above the work\n"
+"        plane from vertical raycasts in world +Z. Pass *ceiling_height* (m) to override\n"
+"        the raycast with a user-provided value. Read-only; does not change the scene.\n"
+"        ",
+        "inputSchema": {
+            "properties": {
+                "graph_name": {
+                    "anyOf": [
+                        {
+                            "type": "string"
+                        },
+                        {
+                            "type": "null"
+                        }
+                    ],
+                    "default": None,
+                    "title": "Graph Name"
+                },
+                "ceiling_height": {
+                    "anyOf": [
+                        {
+                            "type": "number"
+                        },
+                        {
+                            "type": "null"
+                        }
+                    ],
+                    "default": None,
+                    "title": "Ceiling Height"
+                },
+                "raycast_samples": {
+                    "default": 5,
+                    "title": "Raycast Samples",
+                    "type": "integer"
+                },
+                "raycast_distance": {
+                    "default": 50.0,
+                    "title": "Raycast Distance",
+                    "type": "number"
+                }
+            },
+            "title": "lumen_measure_roomArguments",
+            "type": "object"
+        }
+    },
+    {
+        "name": "lumen_parent_light_to_mesh",
+        "description": "\n"
+"        Parent a photometric light to a mesh and instance it on all mesh\n"
+"        vertices. The mesh faces are removed, leaving a wire mesh, and the\n"
+"        mesh object is set to vertex instancing (VERTS).\n"
+"\n"
+"        Provide mesh_object or select exactly one mesh. If light_object is\n"
+"        given, or exactly one light is selected, that light is used and moved\n"
+"        to the mesh origin. Otherwise the current Lumen Library profile is\n"
+"        used; library_dir / library_subdir / library_file / library_search can\n"
+"        select the profile.\n"
+"\n"
+"        The mesh rotation and scale are applied before parenting. The light\n"
+"        keeps its world rotation and scale. Lumen graph meshes are rejected.\n"
+"        ",
+        "inputSchema": {
+            "properties": {
+                "mesh_object": {
+                    "anyOf": [
+                        {
+                            "type": "string"
+                        },
+                        {
+                            "type": "null"
+                        }
+                    ],
+                    "default": None,
+                    "title": "Mesh Object"
+                },
+                "light_object": {
+                    "anyOf": [
+                        {
+                            "type": "string"
+                        },
+                        {
+                            "type": "null"
+                        }
+                    ],
+                    "default": None,
+                    "title": "Light Object"
+                },
+                "library_dir": {
+                    "anyOf": [
+                        {
+                            "type": "string"
+                        },
+                        {
+                            "type": "null"
+                        }
+                    ],
+                    "default": None,
+                    "title": "Library Dir"
+                },
+                "library_subdir": {
+                    "anyOf": [
+                        {
+                            "type": "string"
+                        },
+                        {
+                            "type": "null"
+                        }
+                    ],
+                    "default": None,
+                    "title": "Library Subdir"
+                },
+                "library_file": {
+                    "anyOf": [
+                        {
+                            "type": "string"
+                        },
+                        {
+                            "type": "null"
+                        }
+                    ],
+                    "default": None,
+                    "title": "Library File"
+                },
+                "library_search": {
+                    "anyOf": [
+                        {
+                            "type": "string"
+                        },
+                        {
+                            "type": "null"
+                        }
+                    ],
+                    "default": None,
+                    "title": "Library Search"
+                },
+                "use_area": {
+                    "default": False,
+                    "title": "Use Area",
+                    "type": "boolean"
+                }
+            },
+            "title": "lumen_parent_light_to_meshArguments",
+            "type": "object"
+        }
+    },
+    {
         "name": "lumen_place_ies_light",
         "description": "\n"
 "        Add or re-profile a photometric (IES/LDT) light, covering the Lumen Pro\n"
@@ -1700,6 +1851,201 @@ EXPECTED_TOOLS = [
                 }
             },
             "title": "lumen_place_ies_lightArguments",
+            "type": "object"
+        }
+    },
+    {
+        "name": "lumen_plan_lighting",
+        "description": "\n"
+"        Plan a preliminary luminaire layout with the lumen method (no Blender changes).\n"
+"\n"
+"        Inputs are in metres and lux. *mounting_height* is the distance from the work\n"
+"        plane to the luminaire mounting plane. *ceiling_clearance* lowers world\n"
+"        positions below that mounting plane (default 0.05 m) so lights do not sit\n"
+"        inside the ceiling when ceiling height is used as mounting height. Set it to\n"
+"        0 for exact mounting-plane positions. *room_length* and *room_width* define\n"
+"        the rectangular layout grid. *room_area* defaults to length*width; pass the\n"
+"        measured full room area for a non-rectangular room. Pass *utilization_factor*\n"
+"        (UF/CU) and *spacing_ratio* (S/H) from manufacturer data when available;\n"
+"        otherwise they are estimated and flagged in warnings. *max_spacing* overrides\n"
+"        *spacing_ratio*. Optional *room_origin*, *room_axis_u*, *room_axis_v* and\n"
+"        *normal* (from lumen_measure_room's frame) produce world positions for\n"
+"        lumen_place_ies_light. Returns count, spacing, predicted mean lux, room UV\n"
+"        positions and optional world positions. Uniformity and standard compliance\n"
+"        must still be checked by baking a Lumen Graph. Lumen Pro lights already apply\n"
+"        the maintenance factor; do not multiply lumens by MF again.\n"
+"        ",
+        "inputSchema": {
+            "properties": {
+                "target_lux": {
+                    "title": "Target Lux",
+                    "type": "number"
+                },
+                "lumens_per_luminaire": {
+                    "title": "Lumens Per Luminaire",
+                    "type": "number"
+                },
+                "room_length": {
+                    "title": "Room Length",
+                    "type": "number"
+                },
+                "room_width": {
+                    "title": "Room Width",
+                    "type": "number"
+                },
+                "mounting_height": {
+                    "title": "Mounting Height",
+                    "type": "number"
+                },
+                "ceiling_clearance": {
+                    "default": 0.05,
+                    "title": "Ceiling Clearance",
+                    "type": "number"
+                },
+                "room_area": {
+                    "anyOf": [
+                        {
+                            "type": "number"
+                        },
+                        {
+                            "type": "null"
+                        }
+                    ],
+                    "default": None,
+                    "title": "Room Area"
+                },
+                "utilization_factor": {
+                    "anyOf": [
+                        {
+                            "type": "number"
+                        },
+                        {
+                            "type": "null"
+                        }
+                    ],
+                    "default": None,
+                    "title": "Utilization Factor"
+                },
+                "spacing_ratio": {
+                    "anyOf": [
+                        {
+                            "type": "number"
+                        },
+                        {
+                            "type": "null"
+                        }
+                    ],
+                    "default": None,
+                    "title": "Spacing Ratio"
+                },
+                "max_spacing": {
+                    "anyOf": [
+                        {
+                            "type": "number"
+                        },
+                        {
+                            "type": "null"
+                        }
+                    ],
+                    "default": None,
+                    "title": "Max Spacing"
+                },
+                "ceiling_reflectance": {
+                    "default": 0.7,
+                    "title": "Ceiling Reflectance",
+                    "type": "number"
+                },
+                "wall_reflectance": {
+                    "default": 0.5,
+                    "title": "Wall Reflectance",
+                    "type": "number"
+                },
+                "floor_reflectance": {
+                    "default": 0.2,
+                    "title": "Floor Reflectance",
+                    "type": "number"
+                },
+                "target_uniformity": {
+                    "anyOf": [
+                        {
+                            "type": "number"
+                        },
+                        {
+                            "type": "null"
+                        }
+                    ],
+                    "default": None,
+                    "title": "Target Uniformity"
+                },
+                "room_origin": {
+                    "anyOf": [
+                        {
+                            "items": {
+                                "type": "number"
+                            },
+                            "type": "array"
+                        },
+                        {
+                            "type": "null"
+                        }
+                    ],
+                    "default": None,
+                    "title": "Room Origin"
+                },
+                "room_axis_u": {
+                    "anyOf": [
+                        {
+                            "items": {
+                                "type": "number"
+                            },
+                            "type": "array"
+                        },
+                        {
+                            "type": "null"
+                        }
+                    ],
+                    "default": None,
+                    "title": "Room Axis U"
+                },
+                "room_axis_v": {
+                    "anyOf": [
+                        {
+                            "items": {
+                                "type": "number"
+                            },
+                            "type": "array"
+                        },
+                        {
+                            "type": "null"
+                        }
+                    ],
+                    "default": None,
+                    "title": "Room Axis V"
+                },
+                "normal": {
+                    "anyOf": [
+                        {
+                            "items": {
+                                "type": "number"
+                            },
+                            "type": "array"
+                        },
+                        {
+                            "type": "null"
+                        }
+                    ],
+                    "default": None,
+                    "title": "Normal"
+                }
+            },
+            "required": [
+                "target_lux",
+                "lumens_per_luminaire",
+                "room_length",
+                "room_width",
+                "mounting_height"
+            ],
+            "title": "lumen_plan_lightingArguments",
             "type": "object"
         }
     },

@@ -126,9 +126,22 @@ The tools exposed by the MCP server.
 ``lumen_load_epw``
    Import an EPW weather file into the Lumen CIE sky system.
 
+``lumen_measure_room``
+   Read a Lumen Graph's room context, axes and ceiling height for lighting
+   planning.
+
+``lumen_parent_light_to_mesh``
+   Parent a photometric light to a mesh and instance it on all mesh
+   vertices. The mesh faces are removed, leaving a wire mesh, and the mesh
+   object is set to vertex instancing (VERTS).
+
 ``lumen_place_ies_light``
    Add or re-profile a photometric (IES/LDT) light, covering the Lumen Pro
    Import and Library panels.
+
+``lumen_plan_lighting``
+   Plan a preliminary luminaire layout with the lumen method (no Blender
+   changes).
 
 ``lumen_update_matplotlib``
    Re-render the matplotlib ISO-line overlay on a Lumen_Graph.

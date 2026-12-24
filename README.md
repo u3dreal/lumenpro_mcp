@@ -11,10 +11,12 @@ It exposes all stock Blender MCP tools
 Pro knowledge and tools:
 
 - `search_lumen_docs` searches the bundled Lumen Pro manual.
-- `lumen://manual`, `lumen://manual/chapter-N`, and `lumen://glossary` expose the
-  Lumen Pro manual as MCP resources.
+- `lumen://manual`, `lumen://manual/chapter-N`, `lumen://planning`, and
+  `lumen://glossary` expose the Lumen Pro manual and lighting planning guide as
+  MCP resources.
 - The Lumen Pro tools drive Lumen graphs, photometric lights, IES files, CIE sky,
-  glazing, reports, and related features inside Blender.
+  glazing, reports, and related features inside Blender. Room measurement and
+  lighting layout planning support a plan-first workflow before placing lights.
 - The repository includes the matching Blender add-on, so no separate Blender Lab
   extension repository is required.
 
@@ -117,7 +119,7 @@ lumenpro_mcp/
 │       ├── prompts.yml       # Server instructions
 │       ├── api/              # Blender Python API reference (RST)
 │       ├── manual/           # Blender user manual (RST)
-│       └── lumen/            # Lumen Pro manual chapters and glossary (RST)
+│       └── lumen/            # Lumen Pro manual, planning guide, glossary (RST)
 ├── addon/
 │   └── blender_mcp_addon/    # Blender 5.1 extension source
 ├── chat_client/              # Optional local chat client

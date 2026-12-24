@@ -9,6 +9,7 @@ Provides:
     lumen://manual          - the full manual (all chapters + glossary).
     lumen://manual/chapter-N - one chapter (1..16) by its chapter id.
     lumen://manual/<slug>   - one chapter by its filename slug.
+    lumen://planning        - the lighting planning guide (lumen method workflow).
     lumen://glossary        - the Lumen concept glossary.
 
 Chapters are located by scanning the bundled RST files and reading the
@@ -85,6 +86,10 @@ def _full_manual() -> str:
     for _num, _slug, path in _chapter_files():
         parts.append(_read(path).rstrip())
         parts.append("")
+    planning = os.path.join(_lumen_dir(), "lighting-planning.rst")
+    if os.path.isfile(planning):
+        parts.append(_read(planning).rstrip())
+        parts.append("")
     glossary = os.path.join(_lumen_dir(), "lumen-glossary.rst")
     if os.path.isfile(glossary):
         parts.append(_read(glossary).rstrip())
@@ -107,6 +112,12 @@ def register(mcp: FastMCP) -> None:
                 ", ".join("chapter-{:d}".format(num) for num, _s, _p in _chapter_files()),
             )
         return _read(path)
+
+    @mcp.resource("lumen://planning")
+    def lumen_planning() -> str:
+        """The Lumen Pro lighting planning guide (plan-first lumen method workflow)."""
+        path = os.path.join(_lumen_dir(), "lighting-planning.rst")
+        return _read(path) if os.path.isfile(path) else "(no planning guide bundled)"
 
     @mcp.resource("lumen://glossary")
     def lumen_glossary() -> str:

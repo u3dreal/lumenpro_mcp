@@ -18,8 +18,9 @@ initial_instructions: |
       properties, enum values, etc.
     * `data/manual/` - Blender user manual (RST files mirroring the official manual structure).
       Consult for conceptual explanations, workflow guidance, and feature overviews.
-    * `data/lumen/` - Lumen Pro manual (RST files, one per chapter, ch01-ch16)
-      plus a concept glossary. Consult for anything lighting / Lumen related.
+    * `data/lumen/` - Lumen Pro manual (RST files, one per chapter, ch01-ch16),
+      a lighting planning guide, and a concept glossary. Consult for anything
+      lighting / Lumen related.
 
   # Lumen Pro (lighting add-on)
 
@@ -27,7 +28,35 @@ initial_instructions: |
   For anything Lumen-related:
   - search the bundled Lumen manual with `search_lumen_docs`.
   - read chapters via the `lumen://manual/...` resources.
+  - read the lighting planning guide via `lumen://planning`, or search it with
+    `search_lumen_docs` (for example "utilization factor spacing ratio room index").
   - a "Lumen Texture Grids" collection holds all analysis planes.
+
+  # Lighting planning workflow (plan first, then execute)
+
+  For lighting layouts, calculate and confirm a plan before placing lights:
+  1. Inspect the scene and identify the work plane, usually the selected Lumen Graph.
+  2. Call `lumen_measure_room` on that graph. Read room length, width, area, work-plane
+     frame, graph area, and ceiling height. If ceiling raycasts vary or fail, report the
+     range or ask the user for the mounting height. If room context is missing on an
+     inset graph, ask the full room dimensions.
+  3. Ask the user for target lux or standard, luminaire lumens, mounting height, UF/CU,
+     spacing ratio or max spacing, uniformity target, and reflectances when relevant.
+     Explain that UF and spacing ratio may be missing from IES/LDT files; use manufacturer
+     data when available, otherwise use planner estimates and mark them as estimates.
+  4. Call `lumen_plan_lighting` with measured values. Pass the measured frame as
+     `room_origin`, `room_axis_u`, `room_axis_v`, and `normal` to get world positions.
+     World positions default to `ceiling_clearance=0.05` m below the mounting plane,
+     so lights placed at ceiling height do not sit inside the ceiling; use
+     `ceiling_clearance=0` only when exact mounting-plane positions are needed.
+  5. Show the plan: count, grid, spacings, predicted mean lux, placement height,
+     assumptions, and warnings. Do not place lights until the user confirms.
+  6. Place the luminaire at `positions_world` with `lumen_place_ies_light`, bake the graph
+     with `lumen_bake_graph`, read stats with `lumen_get_graph_stats`, and iterate.
+     Uniformity and standards compliance require the baked distribution.
+  7. Lumen Pro lights apply their own maintenance factor; do not multiply lumens by a
+     second maintenance factor. For an inset graph, baked area covers only the graph,
+     not the whole room.
 
   # Executing Code
 

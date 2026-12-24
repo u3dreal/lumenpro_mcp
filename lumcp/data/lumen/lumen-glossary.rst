@@ -57,3 +57,19 @@ Maintenance factor, MF, depreciation
 
 Workplane height
     Standard analysis height (default 0.75 m above floor), used with Lumen Graph.
+
+Lighting plan, lighting calculation, how many lights
+    Preliminary **lumen method** layout: ``lumen_measure_room`` and ``lumen_plan_lighting``.
+    See :ref:`lighting-planning`.
+
+Utilization factor, UF, CU, coefficient of utilization
+    Fraction of luminaire flux reaching the work plane; estimated or supplied in
+    ``lumen_plan_lighting``. See :ref:`lighting-planning`.
+
+Spacing ratio, S/H, spacing to mounting height, luminaire spacing
+    Maximum spacing divided by mounting height above the work plane; controls
+    expected uniformity. See :ref:`lighting-planning`.
+
+Room index, room cavity ratio
+    Room geometry measure ``L * W / (H_m * (L + W))`` used to estimate UF.
+    See :ref:`lighting-planning`.

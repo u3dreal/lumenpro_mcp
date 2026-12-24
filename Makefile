@@ -93,6 +93,7 @@ test_unit:
 	$(PYTHON) tests/test_rst_parse.py
 	$(PYTHON) tests/test_rst_search.py
 	$(PYTHON) tests/test_mcp_server.py
+	$(PYTHON) -m unittest tests.test_light_planner -v
 
 test:
 	$(MAKE) test_unit
