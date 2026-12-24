@@ -50,8 +50,6 @@ After installation, enable **Lumen Pro MCP** in Blender's Preferences > Add-ons.
 The add-on preferences contain the MCP Bridge Server controls, host, port, and
 auto-start option. The default bridge listens on `localhost:9876`.
 
-For development builds, run `make build_addon`; the extension zip is written to `dist/`.
-
 ## Run the MCP server
 
 Download `lumenpro_mcp-0.1.0.zip` or `lumenpro-mcp-0.1.0.mcpb` from the
