@@ -14,6 +14,8 @@ Pro knowledge and tools:
 - `lumen://manual`, `lumen://manual/chapter-N`, `lumen://planning`, and
   `lumen://glossary` expose the Lumen Pro manual and lighting planning guide as
   MCP resources.
+- `lumen://planning` initial planning mode. Create a Texture grid first then invoke for planning via AI.
+  
 - The Lumen Pro tools drive Lumen graphs, photometric lights, IES files, CIE sky,
   glazing, reports, and related features inside Blender. Room measurement and
   lighting layout planning support a plan-first workflow before placing lights.
