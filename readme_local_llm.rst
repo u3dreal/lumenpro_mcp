@@ -60,7 +60,7 @@ Build and Install the Blender Extension:
    .. code-block::
 
       blender --command extension build --source-dir ./addon/blender_mcp_addon --output-dir ./dist
-      blender --command extension install-file ./dist/lumcp-0.1.0.zip --repo=user_default
+      blender --command extension install-file ./dist/lumcp-0.1.1.zip --repo=user_default
 
 Download a Model via LLAMA.cpp:
    .. code-block::

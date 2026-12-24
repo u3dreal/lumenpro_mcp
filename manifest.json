@@ -1,7 +1,7 @@
 {
   "manifest_version": "0.4",
   "name": "Lumen Pro MCP",
-  "version": "0.1.0",
+  "version": "0.1.1",
   "description": "Lumen Pro MCP server for Blender, based on Blender MCP by Blender Authors",
   "long_description": "Derived from Blender MCP by Blender Authors (GPL-3.0-or-later). Lumen Pro MCP provides a natural language interface with Blender's Python API, bundled Blender and Lumen Pro documentation, and Lumen Pro lighting tools. An add-on is required to use the MCP server; install the bundled Blender add-on from this repository.",
   "author": {

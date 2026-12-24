@@ -4,7 +4,7 @@ build-backend = "setuptools.build_meta"
 
 [project]
 name = "lumenpro-mcp"
-version = "0.1.0"
+version = "0.1.1"
 description = "MCP server for Blender with Lumen Pro knowledge, based on Blender MCP by Blender Authors"
 requires-python = ">=3.10"
 dependencies = [

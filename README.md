@@ -34,17 +34,17 @@ MCP client  <-- MCP/stdio -->  lumenpro-mcp  <-- TCP/localhost:9876 -->  Blender
 
 ## Install the Blender add-on
 
-Download `lumcp-addon-0.1.0.zip` from the
-[GitHub release](https://github.com/u3dreal/lumenpro_mcp/releases/tag/v0.1.0).
+Download `lumcp-addon-0.1.1.zip` from the
+[GitHub release](https://github.com/u3dreal/lumenpro_mcp/releases/tag/v0.1.1).
 
 Install it from a terminal:
 
 ```sh
-blender --command extension install-file /path/to/lumcp-addon-0.1.0.zip --repo=user_default
+blender --command extension install-file /path/to/lumcp-addon-0.1.1.zip --repo=user_default
 ```
 
 Or install the zip in Blender: **Preferences > Add-ons > Install from Disk**, select
-`lumcp-addon-0.1.0.zip`, then enable **Lumen Pro MCP**.
+`lumcp-addon-0.1.1.zip`, then enable **Lumen Pro MCP**.
 
 After installation, enable **Lumen Pro MCP** in Blender's Preferences > Add-ons.
 The add-on preferences contain the MCP Bridge Server controls, host, port, and
@@ -52,16 +52,16 @@ auto-start option. The default bridge listens on `localhost:9876`.
 
 ## Run the MCP server
 
-Download `lumenpro_mcp-0.1.0.zip` or `lumenpro-mcp-0.1.0.mcpb` from the
-[GitHub release](https://github.com/u3dreal/lumenpro_mcp/releases/tag/v0.1.0).
+Download `lumenpro_mcp-0.1.1.zip` or `lumenpro-mcp-0.1.1.mcpb` from the
+[GitHub release](https://github.com/u3dreal/lumenpro_mcp/releases/tag/v0.1.1).
 
 Run the release zip with `uvx`:
 
 ```sh
-uvx --from /path/to/lumenpro_mcp-0.1.0.zip lumenpro-mcp
+uvx --from /path/to/lumenpro_mcp-0.1.1.zip lumenpro-mcp
 ```
 
-Or open `lumenpro-mcp-0.1.0.mcpb` with an MCPB-compatible client.
+Or open `lumenpro-mcp-0.1.1.mcpb` with an MCPB-compatible client.
 
 For development, run directly from the repository with `uv`:
 
@@ -90,13 +90,13 @@ Example MCP client configuration for the release server zip:
 "mcp": {
   "lumenpro": {
     "type": "local",
-    "command": ["uvx", "--from", "/path/to/lumenpro_mcp-0.1.0.zip", "lumenpro-mcp"],
+    "command": ["uvx", "--from", "/path/to/lumenpro_mcp-0.1.1.zip", "lumenpro-mcp"],
     "enabled": true
   }
 }
 ```
 
-Replace `/path/to/lumenpro_mcp-0.1.0.zip` with the absolute path to the downloaded
+Replace `/path/to/lumenpro_mcp-0.1.1.zip` with the absolute path to the downloaded
 release zip. If you run from a repository checkout, use:
 
 ```json
